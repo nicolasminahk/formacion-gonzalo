@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programa de capacitación · Herramientas de IA aplicadas al trabajo técnico y de gestión</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Serif:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAFAF8;
+    --paper-2:#F2F3F5;
+    --white:#FFFFFF;
+    --ink:#1E2430;
+    --ink-2:#3A4150;
+    --grey:#5B6470;
+    --grey-2:#8A929E;
+    --line:#DCE0E6;
+    --line-2:#C7CDD6;
+    --navy:#1E3A5F;
+    --navy-soft:#2E5078;
+    --accent:#1E3A5F;
+    --ok:#2F6B3E;
+    --warn:#8A5A1E;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);color:var(--ink-2);
+    font-family:'IBM Plex Sans',sans-serif;font-size:16.5px;line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:#D6E0EC}
+  h1,h2,h3,h4{font-family:'IBM Plex Serif',serif;color:var(--ink);font-weight:600;line-height:1.22}
+  strong{color:var(--ink);font-weight:600}
+  a{color:var(--navy)}
+  .mono{font-family:'IBM Plex Mono',monospace}
+
+  .doc{max-width:880px;margin:0 auto;background:var(--white);
+    box-shadow:0 0 0 1px var(--line),0 30px 60px -40px rgba(30,36,48,.25)}
+  .pad{padding:0 64px}
+  @media(max-width:680px){.pad{padding:0 26px}}
+
+  /* running header */
+  .runhead{position:sticky;top:0;z-index:50;background:var(--white);border-bottom:1px solid var(--line);
+    display:flex;justify-content:space-between;align-items:center;padding:11px 64px;
+    font-size:.72rem;letter-spacing:.04em;color:var(--grey)}
+  .runhead .mono{font-size:.68rem;color:var(--grey-2)}
+  @media(max-width:680px){.runhead{padding:10px 26px}}
+  #bar{position:fixed;top:0;left:0;height:2px;background:var(--navy);width:0;z-index:60}
+
+  /* cover */
+  .cover{padding:90px 64px 70px;border-bottom:3px double var(--line-2)}
+  @media(max-width:680px){.cover{padding:54px 26px 44px}}
+  .org{font-family:'IBM Plex Mono',monospace;font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--navy);font-weight:500;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:42px}
+  .cover .pretitle{font-family:'IBM Plex Mono',monospace;font-size:.76rem;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--grey);margin-bottom:18px}
+  .cover h1{font-size:2.5rem;line-height:1.16;color:var(--ink);font-weight:600;max-width:18ch}
+  .cover .subtitle{font-size:1.12rem;color:var(--grey);margin-top:18px;max-width:54ch;font-weight:300}
+  .metatable{margin-top:50px;border-top:1px solid var(--line);width:100%;border-collapse:collapse;font-size:.86rem}
+  .metatable td{padding:11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+  .metatable td:first-child{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--grey-2);width:210px}
+  .metatable td:last-child{color:var(--ink)}
+
+  /* TOC */
+  .toc{padding:46px 64px;background:var(--paper-2);border-bottom:1px solid var(--line)}
+  @media(max-width:680px){.toc{padding:36px 26px}}
+  .toc h2{font-size:1.05rem;font-family:'IBM Plex Mono',monospace;font-weight:500;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--grey);margin-bottom:20px}
+  .toc ol{list-style:none;counter-reset:s}
+  .toc li{counter-increment:s;border-bottom:1px solid var(--line)}
+  .toc a{display:flex;align-items:baseline;gap:16px;padding:11px 0;color:var(--ink-2);transition:color .15s}
+  .toc a:hover{color:var(--navy)}
+  .toc a::before{content:counter(s,decimal-leading-zero);font-family:'IBM Plex Mono',monospace;font-size:.78rem;
+    color:var(--grey-2);min-width:30px}
+  .toc a .dots{flex:1;border-bottom:1px dotted var(--line-2);margin:0 4px;transform:translateY(-3px)}
+
+  /* sections */
+  section{padding:54px 64px;border-bottom:1px solid var(--line)}
+  @media(max-width:680px){section{padding:42px 26px}}
+  .sec-no{font-family:'IBM Plex Mono',monospace;font-size:.78rem;letter-spacing:.12em;color:var(--navy);
+    font-weight:500;margin-bottom:10px}
+  h2.h{font-size:1.7rem;color:var(--ink);margin-bottom:8px;font-weight:600}
+  h3.sub{font-size:1.18rem;color:var(--ink);margin:30px 0 6px;font-weight:600}
+  h3.sub .n{font-family:'IBM Plex Mono',monospace;font-size:.82rem;color:var(--grey-2);margin-right:8px}
+  p{margin:14px 0;color:var(--ink-2)}
+  .intro{font-size:1.06rem;color:var(--grey);max-width:62ch;font-weight:300;margin-top:6px}
+  ul.cl{margin:14px 0 14px 0;padding-left:0;list-style:none}
+  ul.cl li{position:relative;padding-left:24px;margin:9px 0;color:var(--ink-2)}
+  ul.cl li::before{content:"—";position:absolute;left:0;color:var(--navy);font-weight:600}
+
+  /* definition box */
+  .def{border:1px solid var(--line-2);border-left:4px solid var(--navy);background:var(--paper);
+    padding:18px 22px;margin:22px 0;border-radius:2px}
+  .def .lab{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--navy);font-weight:500;margin-bottom:6px}
+  .def .term{font-family:'IBM Plex Serif',serif;font-weight:600;color:var(--ink);font-size:1.08rem}
+  .def p{margin:6px 0 0;font-size:.96rem}
+
+  /* note / caution */
+  .note{background:var(--paper-2);border:1px solid var(--line);padding:18px 22px;margin:22px 0;border-radius:2px;font-size:.95rem}
+  .note .lab{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--grey);font-weight:500;margin-bottom:6px}
+  .note.caution{border-left:4px solid var(--warn)}.note.caution .lab{color:var(--warn)}
+  .note p{margin:0}
+
+  /* table */
+  table.data{width:100%;border-collapse:collapse;margin:22px 0;font-size:.92rem}
+  table.data th{text-align:left;font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--grey);font-weight:500;padding:10px 14px;border-bottom:2px solid var(--line-2);background:var(--paper-2)}
+  table.data td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-2)}
+  table.data td:first-child{font-weight:600;color:var(--ink);white-space:nowrap}
+  table.data tr:last-child td{border-bottom:none}
+
+  /* process steps */
+  .proc{counter-reset:p;margin:24px 0}
+  .proc .step{counter-increment:p;display:grid;grid-template-columns:auto 1fr;gap:20px;
+    padding:16px 0;border-bottom:1px solid var(--line)}
+  .proc .step:last-child{border-bottom:none}
+  .proc .step .pn{font-family:'IBM Plex Mono',monospace;font-size:.8rem;color:var(--white);background:var(--navy);
+    width:30px;height:30px;border-radius:2px;display:flex;align-items:center;justify-content:center;font-weight:500}
+  .proc .step h4{font-size:1.04rem;color:var(--ink);margin-bottom:2px;font-weight:600}
+  .proc .step p{margin:0;font-size:.92rem}
+  .proc .step .tool{font-family:'IBM Plex Mono',monospace;font-size:.72rem;color:var(--navy);margin-top:4px;display:inline-block}
+
+  /* two col */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:22px 0;border:1px solid var(--line)}
+  .two>div{padding:20px 22px}
+  .two>div:first-child{border-right:1px solid var(--line)}
+  .two h4{font-size:1.02rem;margin-bottom:6px;color:var(--ink)}
+  .two .tag{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--grey);margin-bottom:6px}
+  .two p{margin:0;font-size:.92rem}
+  @media(max-width:600px){.two{grid-template-columns:1fr}.two>div:first-child{border-right:none;border-bottom:1px solid var(--line)}}
+
+  /* footer */
+  footer{padding:40px 64px;background:var(--ink);color:#AEB6C2}
+  @media(max-width:680px){footer{padding:34px 26px}}
+  footer .mono{font-size:.72rem;letter-spacing:.06em;color:#7E8794}
+  footer p{color:#AEB6C2;font-size:.9rem;margin:6px 0}
+  footer strong{color:#fff}
+
+  .reveal{opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media print{
+    body{background:#fff;font-size:11pt}.doc{box-shadow:none;max-width:100%}
+    .runhead,#bar{display:none}.reveal{opacity:1!important;transform:none!important}
+    section{page-break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<div class="doc">
+
+  <div class="runhead">
+    <span>AIS LEVANTE · AlborNES — Formación interna</span>
+    <span class="mono">DOC-FOR-001 · v1.0</span>
+  </div>
+
+  <!-- COVER -->
+  <header class="cover">
+    <div class="org">AIS Levante · AlborNES</div>
+    <div class="pretitle">Programa de capacitación · Documento de referencia</div>
+    <h1>Herramientas de inteligencia artificial aplicadas al trabajo técnico y de gestión</h1>
+    <p class="subtitle">Fundamentos, conceptos, flujo de trabajo y criterios de uso profesional. Material introductorio de lectura ordenada.</p>
+    <table class="metatable">
+      <tr><td>Destinatario</td><td>Gonzalo Cerdá — perfil técnico, liderazgo y gestión</td></tr>
+      <tr><td>Preparado por</td><td>Nicolás</td></tr>
+      <tr><td>Versión</td><td>1.0 — revisión inicial</td></tr>
+      <tr><td>Clasificación</td><td>Documento interno · Formación</td></tr>
+      <tr><td>Objeto</td><td>Establecer una base conceptual común y los criterios de uso de estas herramientas en el trabajo diario</td></tr>
+      <tr><td>Requisitos previos</td><td>Ninguno. No se asume experiencia previa con estas herramientas</td></tr>
+    </table>
+  </header>
+
+  <!-- TOC -->
+  <nav class="toc">
+    <h2>Índice de contenidos</h2>
+    <ol>
+      <li><a href="#s0">Objeto y alcance del documento<span class="dots"></span></a></li>
+      <li><a href="#s1">Marco conceptual y definiciones<span class="dots"></span></a></li>
+      <li><a href="#s2">La plataforma Claude: componentes<span class="dots"></span></a></li>
+      <li><a href="#s3">Desarrollo asistido por IA (vibe coding)<span class="dots"></span></a></li>
+      <li><a href="#s4">Flujo de trabajo y trazabilidad<span class="dots"></span></a></li>
+      <li><a href="#s5">Componentes técnicos de apoyo<span class="dots"></span></a></li>
+      <li><a href="#s6">Automatización de procesos<span class="dots"></span></a></li>
+      <li><a href="#s7">Aplicación a gestión y administración<span class="dots"></span></a></li>
+      <li><a href="#s8">Buenas prácticas, control y límites<span class="dots"></span></a></li>
+      <li><a href="#s9">Recomendaciones y primeros pasos<span class="dots"></span></a></li>
+      <li><a href="#s10">Glosario de referencia<span class="dots"></span></a></li>
+    </ol>
+  </nav>
+
+  <!-- 0 -->
+  <section id="s0">
+    <div class="sec-no">Sección 00</div>
+    <h2 class="h">Objeto y alcance del documento</h2>
+    <p class="intro reveal">Este material establece una base conceptual común sobre un conjunto de herramientas de inteligencia artificial que se están incorporando al trabajo de la organización, y define los criterios para emplearlas de forma profesional y controlada.</p>
+
+    <p class="reveal">No es un manual de marketing ni una promoción de tecnología. Es un documento de trabajo. Su propósito es que cualquier persona del equipo —independientemente de su opinión previa sobre estas herramientas— comprenda <strong>qué son exactamente</strong>, <strong>qué pueden y qué no pueden hacer</strong>, y <strong>bajo qué controles</strong> conviene utilizarlas.</p>
+
+    <p class="reveal">El enfoque es deliberadamente sobrio. Estas herramientas se tratan aquí como lo que son: instrumentos que aceleran ciertas tareas y que, como cualquier instrumento, requieren criterio, verificación y responsabilidad humana sobre el resultado. La decisión y la firma técnica siguen siendo de la persona, no del sistema.</p>
+
+    <div class="note reveal">
+      <div class="lab">Nota sobre el alcance</div>
+      <p>El documento es introductorio. Define conceptos y flujo general; no sustituye la práctica supervisada ni la documentación específica de cada herramienta. Cada término se explica al introducirse y se recopila además en el glosario final (Sección 10).</p>
+    </div>
+  </section>
+
+  <!-- 1 -->
+  <section id="s1">
+    <div class="sec-no">Sección 01</div>
+    <h2 class="h">Marco conceptual y definiciones</h2>
+    <p class="intro reveal">Antes de cualquier aplicación práctica conviene fijar el vocabulario con precisión. Las siguientes definiciones se usan de forma consistente en el resto del documento.</p>
+
+    <div class="def reveal">
+      <div class="lab">Definición 1.1</div>
+      <div class="term">Inteligencia artificial generativa</div>
+      <p>Sistema capaz de producir contenido nuevo —texto, imágenes, audio, código— a partir de una instrucción. Genera resultados; no consulta una base de respuestas predefinidas. Es la categoría con la que la mayoría de las personas ya ha tenido contacto.</p>
+    </div>
+    <div class="def reveal">
+      <div class="lab">Definición 1.2</div>
+      <div class="term">Inteligencia artificial agéntica</div>
+      <p>Sistema que, además de generar contenido, ejecuta tareas de varios pasos de forma autónoma: lee archivos, escribe y modifica código, consulta herramientas externas y entrega un resultado terminado. La diferencia operativa es que no se limita a responder, sino que actúa sobre un entorno.</p>
+    </div>
+    <div class="def reveal">
+      <div class="lab">Definición 1.3</div>
+      <div class="term">Modelo / LLM (Large Language Model)</div>
+      <p>El sistema entrenado que procesa el lenguaje y produce las respuestas. «Claude» es un modelo. Existen versiones con distinto equilibrio entre capacidad y velocidad de respuesta, que se eligen según la tarea.</p>
+    </div>
+    <div class="def reveal">
+      <div class="lab">Definición 1.4</div>
+      <div class="term">Instrucción (prompt)</div>
+      <p>El texto con el que se indica al sistema qué se requiere. La calidad del resultado es directamente proporcional a la precisión de la instrucción: conviene especificar objetivo, formato, restricciones y nivel de detalle esperado.</p>
+    </div>
+    <div class="def reveal">
+      <div class="lab">Definición 1.5</div>
+      <div class="term">Contexto</div>
+      <p>El conjunto de información disponible para el sistema en una conversación: los mensajes intercambiados, los archivos aportados y las instrucciones previas. El sistema solo puede operar sobre lo que está en el contexto; lo que no se aporta, no se considera.</p>
+    </div>
+    <div class="def reveal">
+      <div class="lab">Definición 1.6</div>
+      <div class="term">Token</div>
+      <p>Unidad mínima de texto que el modelo procesa (aproximadamente una sílaba o fragmento de palabra). Es relevante porque la capacidad de contexto y el coste de uso se miden en tokens.</p>
+    </div>
+    <div class="def reveal">
+      <div class="lab">Definición 1.7</div>
+      <div class="term">API (Interfaz de Programación de Aplicaciones)</div>
+      <p>Protocolo normalizado mediante el cual dos sistemas intercambian información de forma automática, sin intervención manual. Permite, por ejemplo, que una aplicación propia consulte al modelo o a un servicio de pagos.</p>
+    </div>
+    <div class="def reveal">
+      <div class="lab">Definición 1.8</div>
+      <div class="term">Alucinación</div>
+      <p>Término técnico para designar una respuesta del modelo que es plausible en la forma pero incorrecta en el contenido. Es una limitación inherente a esta tecnología y la razón principal por la que toda salida relevante debe verificarse (véase Sección 08).</p>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section id="s2">
+    <div class="sec-no">Sección 02</div>
+    <h2 class="h">La plataforma Claude: componentes</h2>
+    <p class="intro reveal">«Claude» no es una única aplicación, sino un conjunto de entornos que comparten el mismo modelo. Conocer cuál corresponde a cada tarea es parte de un uso eficiente.</p>
+
+    <table class="data reveal">
+      <thead><tr><th>Componente</th><th>Función</th><th>Uso principal</th></tr></thead>
+      <tbody>
+        <tr><td>Claude (chat)</td><td>Entorno conversacional de propósito general</td><td>Planificar, redactar, analizar, consultar</td></tr>
+        <tr><td>Proyectos</td><td>Agrupación de conversaciones y archivos con instrucciones propias</td><td>Mantener el contexto ordenado por tema o cliente</td></tr>
+        <tr><td>Skills</td><td>Capacidades especializadas para formatos concretos</td><td>Generar documentos, informes, presentaciones, hojas de cálculo</td></tr>
+        <tr><td>Conectores / MCP</td><td>Integraciones con herramientas externas</td><td>Operar sobre sistemas propios (almacenamiento, tableros, correo)</td></tr>
+        <tr><td>Claude Code</td><td>El modelo operando en la terminal del equipo</td><td>Desarrollar, ejecutar y mantener software</td></tr>
+        <tr><td>Claude Cowork</td><td>Asistente de escritorio para tareas de oficina</td><td>Operar aplicaciones de productividad sin programación</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub reveal"><span class="n">2.1</span>Conectores directos frente a MCP</h3>
+    <p class="reveal">Un <strong>conector directo</strong> es una integración oficial provista y mantenida por el fabricante. Un <strong>MCP</strong> (Model Context Protocol) es un estándar abierto que permite conectar prácticamente cualquier herramienta, incluidas las que no disponen de integración oficial; ofrece mayor flexibilidad a cambio de una configuración algo más técnica.</p>
+
+    <div class="note reveal">
+      <div class="lab">Implicación práctica</div>
+      <p>La relevancia de los conectores es que determinan si el sistema se limita a producir texto o si puede actuar sobre datos reales de la organización. Esta capacidad debe administrarse con los mismos criterios de permisos y seguridad que cualquier otra integración entre sistemas.</p>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section id="s3">
+    <div class="sec-no">Sección 03</div>
+    <h2 class="h">Desarrollo asistido por IA («vibe coding»)</h2>
+    <p class="intro reveal">Se denomina así a la práctica de construir software describiendo el objetivo en lenguaje natural y delegando la escritura del código al sistema, mientras la persona dirige, revisa y valida. El término es informal; el concepto es preciso.</p>
+
+    <p class="reveal">El punto a subrayar, especialmente desde una óptica técnica, es la <strong>distribución de responsabilidades</strong>. El sistema redacta el código y acelera la ejecución. La persona aporta el criterio: define el objetivo, evalúa si el resultado es correcto, detecta errores y decide qué se incorpora. La autoría intelectual y la responsabilidad sobre el resultado no se delegan.</p>
+
+    <h3 class="sub reveal"><span class="n">3.1</span>Qué aporta y qué no</h3>
+    <div class="two reveal">
+      <div>
+        <div class="tag">Aporta</div>
+        <h4>Velocidad y cobertura</h4>
+        <p>Reduce drásticamente el tiempo de tareas repetitivas o de arranque, propone soluciones, documenta y permite explorar varias alternativas con bajo coste.</p>
+      </div>
+      <div>
+        <div class="tag">No aporta</div>
+        <h4>Garantía de corrección</h4>
+        <p>No garantiza que el resultado sea correcto, seguro u óptimo. Puede introducir errores plausibles. Requiere revisión por parte de quien tiene el criterio técnico.</p>
+      </div>
+    </div>
+
+    <div class="note caution reveal">
+      <div class="lab">Criterio profesional</div>
+      <p>La herramienta se comporta como un colaborador junior muy rápido y muy disponible, pero que necesita supervisión. Acelera el trabajo de un técnico competente; no reemplaza su juicio. Cuanto mejor se dirige y se revisa, mejor es el resultado.</p>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section id="s4">
+    <div class="sec-no">Sección 04</div>
+    <h2 class="h">Flujo de trabajo y trazabilidad</h2>
+    <p class="intro reveal">Cada tarea recorre una secuencia definida, de la planificación a la publicación. El objetivo del proceso es que el trabajo sea ordenado, reversible y auditable en todo momento.</p>
+
+    <div class="proc reveal">
+      <div class="step"><div class="pn">1</div><div><h4>Planificación</h4><p>Se define el alcance y se preparan las instrucciones.</p><span class="tool">Claude (chat)</span></div></div>
+      <div class="step"><div class="pn">2</div><div><h4>Registro de la tarea</h4><p>La tarea queda documentada con su instrucción asociada.</p><span class="tool">Tablero de gestión</span></div></div>
+      <div class="step"><div class="pn">3</div><div><h4>Ejecución</h4><p>Se construye o resuelve la tarea bajo supervisión.</p><span class="tool">Claude Code</span></div></div>
+      <div class="step"><div class="pn">4</div><div><h4>Control de versiones</h4><p>El cambio se registra y se conserva el historial completo.</p><span class="tool">Git / GitHub</span></div></div>
+      <div class="step"><div class="pn">5</div><div><h4>Publicación</h4><p>Se despliega el resultado a un entorno accesible.</p><span class="tool">Netlify / Vercel</span></div></div>
+      <div class="step"><div class="pn">6</div><div><h4>Cierre</h4><p>Se documenta y se enlaza con el entregable.</p><span class="tool">Tablero de gestión</span></div></div>
+    </div>
+
+    <p class="reveal">El orden no es burocrático: la fase de planificación previa determina la calidad de la ejecución. Una instrucción bien definida reduce el trabajo de corrección posterior. La fase de control de versiones (paso 4) garantiza que cualquier cambio sea reversible, lo que constituye la principal red de seguridad del proceso.</p>
+  </section>
+
+  <!-- 5 -->
+  <section id="s5">
+    <div class="sec-no">Sección 05</div>
+    <h2 class="h">Componentes técnicos de apoyo</h2>
+    <p class="intro reveal">Los siguientes elementos forman parte del entorno de trabajo. No requieren dominio inmediato, pero conviene conocer su función.</p>
+
+    <table class="data reveal">
+      <thead><tr><th>Elemento</th><th>Definición funcional</th></tr></thead>
+      <tbody>
+        <tr><td>Terminal</td><td>Interfaz de texto para enviar órdenes al equipo. Es el entorno en el que opera Claude Code.</td></tr>
+        <tr><td>Node.js</td><td>Entorno de ejecución que permite correr proyectos web en el equipo local. Se instala una vez.</td></tr>
+        <tr><td>Git</td><td>Sistema de control de versiones. Registra cada cambio (denominado «commit») y permite revertir a estados anteriores.</td></tr>
+        <tr><td>GitHub</td><td>Servicio en la nube donde se almacena y comparte el repositorio y su historial.</td></tr>
+        <tr><td>Netlify / Vercel</td><td>Servicios de publicación que despliegan el proyecto en línea de forma automática a partir del repositorio.</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub reveal"><span class="n">5.1</span>Entornos de desarrollo y de producción</h3>
+    <p class="reveal">Todo proyecto se mantiene en dos versiones paralelas, distinción fundamental para evitar incidencias:</p>
+    <div class="two reveal">
+      <div><div class="tag">Entorno de desarrollo</div><h4>Pruebas internas</h4><p>Copia de trabajo donde se prueba y se experimenta. Los errores aquí no tienen impacto externo. Es donde se trabaja en primer lugar.</p></div>
+      <div><div class="tag">Entorno de producción</div><h4>Versión en uso</h4><p>Versión accesible para los usuarios reales. Solo recibe lo previamente probado y validado. Los errores aquí sí tienen impacto.</p></div>
+    </div>
+    <div class="note caution reveal">
+      <div class="lab">Regla operativa</div>
+      <p>No se introducen cambios nuevos directamente en producción. Se construye y se valida en desarrollo, y se publica a producción únicamente cuando el resultado es conforme.</p>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section id="s6">
+    <div class="sec-no">Sección 06</div>
+    <h2 class="h">Automatización de procesos</h2>
+    <p class="intro reveal">Más allá de resolver tareas puntuales, estas herramientas permiten diseñar procesos que se ejecutan de forma automática y recurrente, reduciendo la carga operativa.</p>
+
+    <p class="reveal">Las plataformas de automatización por nodos (por ejemplo, Make o n8n) funcionan mediante un esquema visual: cada <strong>nodo</strong> representa un paso y se enlazan en secuencia. No requieren programación. Un flujo típico responde a la estructura <span class="mono">disparador → procesamiento → acción</span>:</p>
+
+    <table class="data reveal">
+      <thead><tr><th>Fase</th><th>Descripción</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td>Disparador</td><td>Evento que inicia el proceso</td><td>Recepción de un correo o un formulario</td></tr>
+        <tr><td>Procesamiento</td><td>El sistema interpreta o transforma la información</td><td>Clasificación, extracción de datos, redacción</td></tr>
+        <tr><td>Acción</td><td>Resultado registrado o comunicado</td><td>Registro en hoja de cálculo, aviso, creación de tarea</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note reveal">
+      <div class="lab">Aplicación organizativa</div>
+      <p>El valor de la automatización es que un proceso se diseña una vez y opera de forma continua sin intervención. Es especialmente aplicable a tareas administrativas repetitivas: clasificación de entradas, generación de informes periódicos, seguimiento y registro.</p>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section id="s7">
+    <div class="sec-no">Sección 07</div>
+    <h2 class="h">Aplicación a gestión y administración</h2>
+    <p class="intro reveal">Aunque buena parte de lo anterior tiene origen técnico, la aplicación de mayor rendimiento para un perfil de liderazgo y gestión está en las tareas de organización, documentación y comunicación.</p>
+
+    <ul class="cl reveal">
+      <li><strong>Documentación técnica y administrativa:</strong> redacción y estructuración de informes, procedimientos, memorias, pliegos y documentación de proyecto a partir de notas o datos.</li>
+      <li><strong>Análisis de información:</strong> revisión, resumen y comparación de documentos extensos; extracción de puntos clave; preparación de síntesis para la toma de decisiones.</li>
+      <li><strong>Coordinación de equipos:</strong> preparación de instrucciones claras, planificación de tareas, redacción de comunicaciones internas y seguimiento.</li>
+      <li><strong>Datos y cálculo:</strong> generación y depuración de hojas de cálculo, organización de datos, elaboración de tablas e indicadores.</li>
+      <li><strong>Comunicación externa:</strong> redacción de correspondencia profesional, propuestas y presentaciones, conservando el criterio y la voz de la organización.</li>
+    </ul>
+
+    <div class="note reveal">
+      <div class="lab">Observación</div>
+      <p>En todos estos casos el sistema produce un borrador o una estructura inicial de alta calidad en poco tiempo. La revisión y la validación final corresponden a la persona responsable, que aporta el conocimiento del contexto, los matices y la responsabilidad sobre el documento.</p>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section id="s8">
+    <div class="sec-no">Sección 08</div>
+    <h2 class="h">Buenas prácticas, control y límites</h2>
+    <p class="intro reveal">El uso profesional de estas herramientas se apoya en un conjunto de principios. Su cumplimiento es lo que diferencia un uso responsable de uno improvisado.</p>
+
+    <h3 class="sub reveal"><span class="n">8.1</span>Principios de uso</h3>
+    <ul class="cl reveal">
+      <li><strong>Verificación.</strong> Toda salida relevante —dato, cálculo, cita, código— se verifica antes de utilizarse. El sistema puede equivocarse con apariencia de certeza (véase Definición 1.8).</li>
+      <li><strong>Responsabilidad.</strong> La firma y la responsabilidad técnica son de la persona, no del sistema. La herramienta asiste; no decide.</li>
+      <li><strong>Especificidad.</strong> Cuanto más precisa es la instrucción (objetivo, formato, restricciones), mejor es el resultado y menor el trabajo de corrección.</li>
+      <li><strong>Contexto suficiente.</strong> El sistema solo opera sobre lo aportado. Conviene proporcionar la documentación y los datos necesarios.</li>
+      <li><strong>Iteración.</strong> El resultado se construye en sucesivas revisiones; el primer borrador rara vez es el definitivo.</li>
+      <li><strong>Trazabilidad.</strong> El trabajo se registra y se versiona, de modo que cualquier cambio sea reversible y auditable.</li>
+    </ul>
+
+    <h3 class="sub reveal"><span class="n">8.2</span>Tratamiento de la información</h3>
+    <div class="note caution reveal">
+      <div class="lab">Precaución</div>
+      <p>No se introduce información confidencial, datos personales sensibles ni credenciales en la herramienta sin haber confirmado previamente las condiciones de tratamiento y las políticas aplicables. Ante la duda, se omite el dato o se consulta antes de proceder.</p>
+    </div>
+
+    <p class="reveal">Estos criterios no buscan limitar el uso, sino encuadrarlo. Bien empleadas, estas herramientas aportan un incremento real de productividad; mal empleadas, trasladan errores a velocidad. La diferencia es, en todos los casos, el criterio humano que las dirige.</p>
+  </section>
+
+  <!-- 9 -->
+  <section id="s9">
+    <div class="sec-no">Sección 09</div>
+    <h2 class="h">Recomendaciones y primeros pasos</h2>
+    <p class="intro reveal">Se propone una incorporación gradual. Cada paso es independiente y consolida el anterior.</p>
+
+    <table class="data reveal">
+      <thead><tr><th>Paso</th><th>Acción</th><th>Resultado esperado</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Familiarización con el entorno de chat: consultas, resúmenes, análisis de un documento propio.</td><td>Comprensión del modo de interacción.</td></tr>
+        <tr><td>2</td><td>Revisión de un Proyecto existente de la organización.</td><td>Comprensión de la organización del contexto.</td></tr>
+        <tr><td>3</td><td>Generación de un entregable real (informe o tabla) mediante una skill.</td><td>Primer resultado de valor verificado.</td></tr>
+        <tr><td>4</td><td>Aplicación a una tarea administrativa o de gestión habitual.</td><td>Evaluación del ahorro de tiempo en contexto real.</td></tr>
+        <tr><td>5</td><td>Observación de un flujo técnico completo (planificación a publicación), en acompañamiento.</td><td>Visión integral del proceso.</td></tr>
+        <tr><td>6</td><td>Instalación del entorno técnico básico, si procede según el rol.</td><td>Capacidad de operar de forma autónoma.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note reveal">
+      <div class="lab">Soporte</div>
+      <p>Cualquier concepto de este documento puede ampliarse a demanda. La propia herramienta admite consultas directas para aclarar términos o procedimientos, y se recomienda usarla con ese fin durante el período de incorporación.</p>
+    </div>
+  </section>
+
+  <!-- 10 GLOSARIO -->
+  <section id="s10">
+    <div class="sec-no">Sección 10</div>
+    <h2 class="h">Glosario de referencia</h2>
+    <p class="intro reveal">Recopilación de los términos empleados en el documento.</p>
+    <table class="data reveal">
+      <tbody>
+        <tr><td>Agéntico</td><td>Sistema de IA que ejecuta tareas de varios pasos de forma autónoma.</td></tr>
+        <tr><td>Alucinación</td><td>Respuesta incorrecta pero plausible del modelo. Motiva la verificación.</td></tr>
+        <tr><td>API</td><td>Interfaz normalizada para el intercambio automático de información entre sistemas.</td></tr>
+        <tr><td>Commit</td><td>Registro de un cambio concreto en el control de versiones.</td></tr>
+        <tr><td>Conector / MCP</td><td>Integración que permite al sistema operar sobre herramientas externas.</td></tr>
+        <tr><td>Contexto</td><td>Información disponible para el sistema en una conversación.</td></tr>
+        <tr><td>Despliegue (deploy)</td><td>Publicación del proyecto en un entorno accesible.</td></tr>
+        <tr><td>Entorno de desarrollo</td><td>Copia de trabajo destinada a pruebas, sin impacto externo.</td></tr>
+        <tr><td>Entorno de producción</td><td>Versión en uso real por los usuarios.</td></tr>
+        <tr><td>IA generativa</td><td>Sistema que produce contenido nuevo a partir de una instrucción.</td></tr>
+        <tr><td>Instrucción (prompt)</td><td>Texto con el que se indica al sistema la tarea requerida.</td></tr>
+        <tr><td>LLM / Modelo</td><td>Sistema entrenado que procesa lenguaje y genera respuestas.</td></tr>
+        <tr><td>MVP</td><td>Versión mínima funcional de un producto, destinada a validar una idea.</td></tr>
+        <tr><td>Repositorio</td><td>Carpeta de proyecto versionada que contiene el código y su historial.</td></tr>
+        <tr><td>Token</td><td>Unidad mínima de texto procesada por el modelo.</td></tr>
+        <tr><td>Vibe coding</td><td>Desarrollo de software asistido por IA bajo dirección y revisión humana.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    <p class="mono">AIS LEVANTE · ALBORNES — DOCUMENTO DE FORMACIÓN INTERNA</p>
+    <p><strong>Fin del documento.</strong> Versión 1.0. Este material es introductorio y está sujeto a revisión.</p>
+    <p>Para dudas o ampliaciones sobre cualquier sección, dirigirse al responsable del programa.</p>
+  </footer>
+
+</div>
+
+<script>
+  const bar=document.getElementById('bar');
+  window.addEventListener('scroll',()=>{const h=document.documentElement;
+    bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';});
+  const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
